@@ -6,6 +6,7 @@ import type { TestimonialsProps } from "@/components/blocks/testimonials";
 import type { FaqProps } from "@/components/blocks/faq";
 import type { CtaBannerProps } from "@/components/blocks/cta-banner";
 import { site } from "@/content/site";
+import { testimonialsFor } from "@/content/testimonials";
 
 export const intro: PageIntroProps = {
   kicker: "Why we do it",
@@ -90,7 +91,7 @@ export const psychology: FeatureGridProps = {
 export const testimonials: TestimonialsProps = {
   kicker: "From the field",
   title: "What organizers say",
-  items: [],
+  items: testimonialsFor("why"),
 };
 
 export const faq: FaqProps = {

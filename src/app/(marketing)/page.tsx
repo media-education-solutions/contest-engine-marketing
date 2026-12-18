@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { Hero } from "@/components/blocks/hero";
 import { LogoCloud } from "@/components/blocks/logo-cloud";
 import { BeforeAfter } from "@/components/blocks/before-after";
+import { Testimonials } from "@/components/blocks/testimonials";
 import { ProcessSteps } from "@/components/blocks/process-steps";
 import { FeatureGrid } from "@/components/blocks/feature-grid";
 import { CtaBanner } from "@/components/blocks/cta-banner";
@@ -26,6 +27,7 @@ export default function HomePage() {
       />
       <LogoCloud {...content.logoCloud} />
       <BeforeAfter {...content.beforeAfter} />
+      <Testimonials {...content.testimonials} />
       <ProcessSteps {...content.processSteps} />
       <FeatureGrid {...content.featureGrid} />
       <CtaBanner {...content.ctaBanner} />

@@ -16,6 +16,7 @@ import { LogoCloud } from "@/components/blocks/logo-cloud";
 import { CtaBanner } from "@/components/blocks/cta-banner";
 import { Faq } from "@/components/blocks/faq";
 import { TagList } from "@/components/blocks/tag-list";
+import { Testimonials } from "@/components/blocks/testimonials";
 import { VideoEmbed } from "@/components/blocks/video-embed";
 import { ScreenshotShowcase } from "@/components/blocks/screenshot-showcase";
 import { site } from "@/content/site";
@@ -201,6 +202,46 @@ export default function BlocksPlayground() {
             </div>
           </div>
         </div>
+
+        <BlockLabel>Testimonials (one quote, name and event only)</BlockLabel>
+        <Testimonials
+          title="One quote"
+          items={[
+            { id: "a", quote: "Short sample quote", name: "Sample Person", event: "Sample Contest" },
+          ]}
+        />
+
+        <BlockLabel>Testimonials (two quotes, every optional field)</BlockLabel>
+        <Testimonials
+          tone="default"
+          title="Two quotes"
+          items={[
+            {
+              id: "a",
+              quote:
+                "A longer sample quote that runs across several lines, to show how a full sentence or two sits in the card beside a much shorter one.",
+              name: "Sample Person",
+              role: "Contest Coordinator",
+              organization: "Sample Organization",
+              event: "Sample Contest",
+              photo: { src: "/brand/icon-192.png", alt: "Sample portrait" },
+              story: { label: "Read the story", href: "/" },
+            },
+            { id: "b", quote: "Short sample quote", name: "Sample Person", event: "Sample Contest" },
+          ]}
+        />
+
+        <BlockLabel>Testimonials (four quotes)</BlockLabel>
+        <Testimonials
+          title="Four quotes"
+          items={["a", "b", "c", "d"].map((id) => ({
+            id,
+            quote: "Short sample quote",
+            name: "Sample Person",
+            role: "Producer",
+            event: "Sample Contest",
+          }))}
+        />
 
         <BlockLabel>CtaBanner</BlockLabel>
         <CtaBanner

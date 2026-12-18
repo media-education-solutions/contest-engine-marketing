@@ -9,10 +9,12 @@ import {
 import type { HeroProps } from "@/components/blocks/hero";
 import type { LogoCloudProps } from "@/components/blocks/logo-cloud";
 import type { BeforeAfterProps } from "@/components/blocks/before-after";
+import type { TestimonialsProps } from "@/components/blocks/testimonials";
 import type { ProcessStepsProps } from "@/components/blocks/process-steps";
 import type { FeatureGridProps } from "@/components/blocks/feature-grid";
 import type { CtaBannerProps } from "@/components/blocks/cta-banner";
 import { site } from "@/content/site";
+import { testimonialsFor } from "@/content/testimonials";
 
 export const hero: Omit<HeroProps, "media"> = {
   kicker: "Video and photo competitions",
@@ -55,6 +57,12 @@ export const beforeAfter: BeforeAfterProps = {
       "Winners are showcased and private participant feedback is published with a couple of clicks",
     ],
   },
+};
+
+export const testimonials: TestimonialsProps = {
+  kicker: "From the field",
+  title: "What organizers say",
+  items: testimonialsFor("home"),
 };
 
 export const processSteps: ProcessStepsProps = {
