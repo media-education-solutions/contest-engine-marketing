@@ -34,7 +34,7 @@ export const studentExperience: Omit<MediaStepsProps, "steps"> & {
     {
       id: "join",
       title: "Enter a code",
-      body: "Students simply enter a participant code or use the QR code provided, then choose their division.",
+      body: "Students simply enter a participant code or use the QR code provided, and they land right in the contest.",
       bullets: ["No participant accounts or personal information required"],
     },
     {

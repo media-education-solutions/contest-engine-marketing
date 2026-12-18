@@ -10,7 +10,7 @@ import {
   contestSetupClip,
   ownerDashboardClip,
   rankingClip,
-  registrationClip,
+  studentLoginClip,
   studentResultsClip,
   studentSubmissionClip,
 } from "@/content/product-media";
@@ -22,7 +22,7 @@ export const metadata = pageMetadata({
 });
 
 const studentMedia: Record<content.StudentStepId, ReactNode> = {
-  join: <VideoEmbed {...registrationClip} />,
+  join: <VideoEmbed {...studentLoginClip} />,
   submit: <VideoEmbed {...studentSubmissionClip} />,
   results: <VideoEmbed {...studentResultsClip} />,
 };

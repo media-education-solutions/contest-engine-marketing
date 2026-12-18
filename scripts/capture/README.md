@@ -17,8 +17,8 @@ Supabase **test** project `contest-engine-test` (see `scripts/demo/README.md`).
    If the media server is down every entry shows "Video unavailable".
 2. **Seed.** `npm run demo:seed` resets the three demo contests (and any contest the
    capture created) to a fresh state.
-3. **Log in. This is a human step.** The script never types a password or participant
-   code. Each command opens Chrome; sign in yourself and the session is saved:
+3. **Log in. This is a human step.** The script never types a password or a real
+   participant code (clip 8 types a made-up one that the seed creates). Each command opens Chrome; sign in yourself and the session is saved:
    ```bash
    npm run capture:login -- admin     # admin@contest-engine.com
    npm run capture:login -- judge     # judge3@contest-engine.com

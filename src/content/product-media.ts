@@ -30,7 +30,16 @@ export const rankingClip: VideoEmbedProps = {
   autoPlay: true,
 };
 
-/** How It Works, students. QR sign-up with just a name. */
+/** How It Works, student experience: type a participant code, land in the contest. */
+export const studentLoginClip: VideoEmbedProps = {
+  src: "/assets/video/participant/participant_login.mp4",
+  poster: "/assets/video/participant/participant_login_poster.jpg",
+  title: "A student types their participant code and lands in the contest, ready to pick a category",
+  aspect: "4/3",
+  autoPlay: true,
+};
+
+/** Banked, not used by any page: QR sign-up with just a name. Fits a Teachers or Features page. */
 export const registrationClip: VideoEmbedProps = {
   src: "/assets/video/participant/participant_registration.mp4",
   poster: "/assets/video/participant/participant_registration_poster.jpg",

@@ -9,6 +9,7 @@ import * as contestSetup from "./contest-setup.mjs";
 import * as admin from "./admin.mjs";
 import * as ownerDashboard from "./owner-dashboard.mjs";
 import * as submission from "./submission.mjs";
+import * as login from "./login.mjs";
 
-export const clips = [judging.clip, ranking.clip, registration.clip, studentResults.clip, contestSetup.clip, ownerDashboard.clip, submission.clip];
+export const clips = [judging.clip, ranking.clip, registration.clip, studentResults.clip, contestSetup.clip, ownerDashboard.clip, submission.clip, login.clip];
 export const stills = [...judging.stills, ...admin.stills];
