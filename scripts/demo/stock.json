@@ -1,7 +1,7 @@
 {
   "source": "Mixkit (mixkit.co). Stock Video Free License: commercial use allowed, no attribution required. Approved by Danny 2026-11-15 (MED-42).",
   "clips": [
-    { "id": 34477, "category": "Documentary", "title": "Behind the Lens", "description": "A student filmmaker sets up a shot at home: camera, tripod, lights.", "bytes": 4177168, "seconds": 14.4 },
+    { "id": 34477, "category": "Documentary", "title": "Behind the Lens", "description": "A student filmmaker sets up a shot at home: camera, tripod, lights.", "bytes": 4177168, "seconds": 14.4, "loopTo": 222 },
     { "id": 46563, "category": "Documentary", "title": "Hands in the Soil", "description": "A farmer harvests tomatoes by hand.", "bytes": 3296748, "seconds": 8.6 },
     { "id": 983, "category": "Documentary", "title": "Saturday Market", "description": "Shoppers and produce stands at an outdoor market.", "bytes": 9685417, "seconds": 32.8 },
     { "id": 4519, "category": "Documentary", "title": "Between Classes", "description": "Students with backpacks walk toward a school building.", "bytes": 6089282, "seconds": 20.1 },
@@ -17,7 +17,7 @@
     { "id": 47741, "category": "PSA", "title": "Smokestack", "description": "Factory chimneys pouring smoke at sunset.", "bytes": 6017670, "seconds": 16.3 },
     { "id": 33076, "category": "PSA", "title": "River Cleanup", "description": "Volunteers pick up trash along a riverbank.", "bytes": 7190834, "seconds": 23.4 },
     { "id": 18308, "category": "Short Film", "title": "Fogged Glass", "description": "A finger draws a heart on a rainy window.", "bytes": 7847075, "seconds": 20.0 },
-    { "id": 9011, "category": "Short Film", "title": "The Night Before", "description": "A student studies late in a library.", "bytes": 4496563, "seconds": 14.9 },
+    { "id": 9011, "category": "Short Film", "title": "The Night Before", "description": "A student studies late in a library.", "bytes": 4496563, "seconds": 14.9, "loopTo": 276 },
     { "id": 4855, "category": "Short Film", "title": "Headphones On", "description": "A teen walks across a city plaza listening to music.", "bytes": 3806256, "seconds": 11.9 },
     { "id": 48525, "category": "Short Film", "title": "Tide", "description": "Aerial shot of waves breaking on rocks.", "bytes": 11093628, "seconds": 29.4 },
     { "id": 42343, "category": "Short Film", "title": "City After Dark", "description": "Aerial drift over a city at night.", "bytes": 9275565, "seconds": 27.0 }

@@ -22,7 +22,7 @@ Supabase **test** project `contest-engine-test` (see `scripts/demo/README.md`).
    ```bash
    npm run capture:login -- admin     # admin@contest-engine.com
    npm run capture:login -- judge     # judge3@contest-engine.com
-   npm run capture:login -- student   # participant code 71000001 (only the banked clip 4 needs it)
+   npm run capture:login -- student   # participant code 71000001 (only clip 4 needs it)
    npm run capture:login -- owner     # owner code 74121504 (clip 6, the organizer dashboard)
    ```
    Do `student` and `owner` **last**: their sessions hold ids that change on every seed, and
@@ -34,7 +34,7 @@ Supabase **test** project `contest-engine-test` (see `scripts/demo/README.md`).
    npm run capture -- --stills        # every still
    npm run capture -- --still S1      # one still
    ```
-5. **Re-shooting a clip that changes data** (1, 2, 3 and 5 do) means repeating steps 2 to 4
+5. **Re-shooting a clip that changes data** (1, 2, 3, 5 and 7 do) means repeating steps 2 to 4
    for it.
 
 Outputs land in `public/assets/video/**` and `public/assets/photo/**` (committed). Raw
@@ -60,6 +60,9 @@ frames and saved sessions stay in `.out/` and `.auth/` (gitignored).
 
 ## Gotchas
 
+- Clip 7 (student submission) needs no login. The test project has no video hosting, so
+  `lib/fake-upload.mjs` simulates the upload, its confirmation and the preview. Harbor City
+  closes 30 days after each seed, so reseed first.
 - Clips end on the **payoff frame** (the site's autoplay clips play once and rest on the
   last frame), and the poster is that same frame (it is what reduced-motion users see).
 - Record each clip at the aspect ratio of its slot, or `object-cover` crops the UI.

@@ -4,10 +4,13 @@
 // shows video entries in an <iframe src={media_url}> (MediaViewer, VideoPlayerDialog).
 //
 // Usage: npm run demo:fetch        (skips files that already exist)
-// Needs ffmpeg on PATH for the posters.
+// Needs ffmpeg on PATH for the posters and loops.
+//
+// A clip with `loopTo` (seconds) is repeated to that length, so its player shows a believable
+// running time on camera. The original download is kept beside it as <id>-source.mp4.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,7 +32,7 @@ const playerPage = (id, title) => `<!doctype html>
 </body></html>
 `;
 
-for (const { id, title } of clips) {
+for (const { id, title, loopTo } of clips) {
   const mp4 = join(mediaDir, `${id}.mp4`);
   const jpg = join(mediaDir, `${id}.jpg`);
 
@@ -46,6 +49,16 @@ for (const { id, title } of clips) {
     );
     const at = (seconds * 0.4).toFixed(2);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", at, "-i", mp4, "-frames:v", "1", "-q:v", "3", jpg]);
+  }
+
+  const source = join(mediaDir, `${id}-source.mp4`);
+  if (loopTo && !existsSync(source)) {
+    renameSync(mp4, source);
+    execFileSync("ffmpeg", [
+      "-v", "error", "-y", "-stream_loop", "-1", "-i", source,
+      "-t", String(loopTo), "-c", "copy", "-movflags", "+faststart", mp4,
+    ]);
+    console.log(`looped ${id} ${title} to ${loopTo}s`);
   }
 
   writeFileSync(join(embedDir, `${id}.html`), playerPage(id, title));

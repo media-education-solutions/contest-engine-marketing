@@ -48,10 +48,18 @@ export const ownerDashboardClip: VideoEmbedProps = {
   autoPlay: true,
 };
 
+/** How It Works, student experience: pick a category, upload an entry, see it submitted. */
+export const studentSubmissionClip: VideoEmbedProps = {
+  src: "/assets/video/participant/participant_submission.mp4",
+  poster: "/assets/video/participant/participant_submission_poster.jpg",
+  title: "A student picks a category, titles their entry, uploads the video, and sees it marked submitted",
+  aspect: "4/3",
+  autoPlay: true,
+};
+
 /**
- * Banked, not used by any page: the student's own results (rubric level, feedback, podium).
- * It was the Awards night clip until the organizer dashboard replaced it. It fits a Teachers
- * or Features page. Re-shooting it needs a fresh student login (`npm run capture -- --clip 4`).
+ * How It Works, student experience: their rubric level, the judge's feedback and the podium.
+ * Re-shooting it needs a fresh student login (`npm run capture -- --clip 4`).
  */
 export const studentResultsClip: VideoEmbedProps = {
   src: "/assets/video/participant/participant_results.mp4",

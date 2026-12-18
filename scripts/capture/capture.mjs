@@ -21,6 +21,13 @@ const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const value = (name) => argv[argv.indexOf(name) + 1];
 
+// No recognised flag means "shoot everything", so a mistyped one must not fall through to that.
+const unknown = argv.filter((arg) => arg.startsWith("-") && !["--clip", "--still", "--stills", "--headless"].includes(arg));
+if (unknown.length > 0) {
+  console.error(`Unknown option: ${unknown.join(", ")}`);
+  process.exit(1);
+}
+
 const wantClip = flag("--clip") ? Number(value("--clip")) : null;
 const wantStill = flag("--still") ? value("--still") : null;
 const all = wantClip === null && wantStill === null && !flag("--stills");

@@ -19,7 +19,12 @@ export function launchChrome({ headless = false } = {}) {
   return chromium.launch({
     channel: "chrome",
     headless,
-    args: ["--autoplay-policy=no-user-gesture-required"],
+    args: [
+      "--autoplay-policy=no-user-gesture-required",
+      // Keep the entry player's iframe in the page's process. In its own process it ignores
+      // deviceScaleFactor, so it records at half size and clicks miss it.
+      "--disable-site-isolation-trials",
+    ],
   });
 }
 

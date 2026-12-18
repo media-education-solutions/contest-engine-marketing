@@ -82,7 +82,14 @@ export const stills = [
       await page.evaluate((z) => { document.documentElement.style.zoom = String(z); }, STILL_ZOOM);
       await h.scrollTo(page.locator("iframe"), { ms: 1, align: 0 });
       await page.evaluate((px) => window.scrollBy(0, -px), 28); // breathing room above the player
-      await h.pause(600); // let the video poster paint
+      // Wait out the player's loading spinner.
+      await page.frameLocator("iframe").locator("video").evaluate(
+        (v) => v.readyState >= 2 || new Promise((done) => {
+          v.addEventListener("loadeddata", done, { once: true });
+          v.preload = "auto";
+        }),
+      );
+      await h.pause(1200);
     },
   },
   {
