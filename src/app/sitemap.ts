@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { customerStories, storyPath } from "@/content/customer-stories";
 
 /**
  * Indexable pages only — privacy/terms stay out while they're noindexed
@@ -10,6 +11,8 @@ const routes: Array<{ path: string; priority: number }> = [
   { path: "/how-it-works", priority: 0.9 },
   { path: "/why-contest-engine", priority: 0.8 },
   { path: "/who-we-help", priority: 0.8 },
+  { path: "/customer-stories", priority: 0.8 },
+  ...customerStories.map(({ slug }) => ({ path: storyPath(slug), priority: 0.7 })),
   { path: "/pricing", priority: 0.8 },
   { path: "/about", priority: 0.6 },
   { path: "/contact", priority: 0.8 },

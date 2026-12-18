@@ -38,7 +38,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground xl:px-3"
             >
               {item.label}
             </Link>

@@ -39,6 +39,7 @@ export const nav: { items: NavItem[]; cta: NavItem } = {
     { label: "How It Works", href: "/how-it-works" },
     { label: "Who We Help", href: "/who-we-help" },
     { label: `Why ${site.productName}`, href: "/why-contest-engine" },
+    { label: "Customer Stories", href: "/customer-stories" },
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
   ],
@@ -63,6 +64,7 @@ export const footer = {
       items: [
         { label: "About", href: "/about" },
         { label: `Why ${site.productName}`, href: "/why-contest-engine" },
+        { label: "Customer Stories", href: "/customer-stories" },
         { label: "Contact", href: "/contact" },
       ],
     },

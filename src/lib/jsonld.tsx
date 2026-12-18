@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 /**
  * JSON-LD builders + renderer. Schemas:
  * - Organization + SoftwareApplication: sitewide (marketing layout)
- * - ContactPage / FAQPage / AboutPage: per page
+ * - ContactPage / FAQPage / AboutPage / Article: per page
  */
 
 type JsonLdObject = Record<string, unknown>;
@@ -74,5 +74,28 @@ export function faqSchema(
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
+  };
+}
+
+export function articleSchema({
+  title,
+  description,
+  path,
+  publishedOn,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  publishedOn: string;
+}): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: new URL(path, site.url).toString(),
+    datePublished: publishedOn,
+    author: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
   };
 }

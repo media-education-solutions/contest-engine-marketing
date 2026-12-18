@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Quote } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Kicker } from "@/components/ui/play-mark";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/layout/section";
@@ -21,6 +22,8 @@ export type TestimonialsProps = {
   kicker?: string;
   title: string;
   items: Testimonial[];
+  /** Optional link under the cards. */
+  cta?: { label: string; href: string };
   tone?: "default" | "muted";
 };
 
@@ -36,6 +39,7 @@ export function Testimonials({
   kicker,
   title,
   items,
+  cta,
   tone = "muted",
 }: TestimonialsProps) {
   if (items.length === 0) return null;
@@ -101,6 +105,14 @@ export function Testimonials({
           );
         })}
       </div>
+
+      {cta && (
+        <Reveal delay={120} className="mt-10 text-center">
+          <Button asChild variant="outline" size="lg">
+            <Link href={cta.href}>{cta.label}</Link>
+          </Button>
+        </Reveal>
+      )}
     </Section>
   );
 }

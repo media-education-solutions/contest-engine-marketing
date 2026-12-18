@@ -15,13 +15,18 @@ import type { Testimonial } from "@/components/blocks/testimonials";
  *   role, organization
  *   photo    { src: "/assets/photo/...", alt: "..." }, cropped to a circle
  *   story    { label: "Read the story", href: "/..." }
+ *   storySlug  the `slug` of a story in `customer-stories.ts`; also shows the
+ *              quote on that story's page, whatever `showOn` says
  *
  * Cards appear in the order they are listed here. To use quotes on another
  * page, add its name to `TestimonialPage` and render the `Testimonials` block.
  */
 export type TestimonialPage = "home" | "why";
 
-type TestimonialEntry = Testimonial & { showOn: TestimonialPage[] };
+type TestimonialEntry = Testimonial & {
+  showOn: TestimonialPage[];
+  storySlug?: string;
+};
 
 const FOUR_STATE_2026 = "4-State Video Competition, 2026";
 
@@ -33,6 +38,7 @@ const testimonials: TestimonialEntry[] = [
     role: "Founder & Manager",
     event: FOUR_STATE_2026,
     showOn: ["home", "why"],
+    storySlug: "4-state",
   },
   {
     id: "brandon-goodwin-4-state-2026",
@@ -41,6 +47,7 @@ const testimonials: TestimonialEntry[] = [
     role: "Producer",
     event: FOUR_STATE_2026,
     showOn: ["home", "why"],
+    storySlug: "4-state",
   },
   {
     id: "jan-sobbe-4-state-2026",
@@ -49,9 +56,14 @@ const testimonials: TestimonialEntry[] = [
     role: "Contest Coordinator",
     event: FOUR_STATE_2026,
     showOn: ["home", "why"],
+    storySlug: "4-state",
   },
 ];
 
 export function testimonialsFor(page: TestimonialPage): Testimonial[] {
   return testimonials.filter((item) => item.showOn.includes(page));
+}
+
+export function testimonialsForStory(slug: string): Testimonial[] {
+  return testimonials.filter((item) => item.storySlug === slug);
 }

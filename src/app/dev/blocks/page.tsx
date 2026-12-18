@@ -17,6 +17,8 @@ import { CtaBanner } from "@/components/blocks/cta-banner";
 import { Faq } from "@/components/blocks/faq";
 import { TagList } from "@/components/blocks/tag-list";
 import { Testimonials } from "@/components/blocks/testimonials";
+import { StatRow } from "@/components/blocks/stat-row";
+import { StoryCards } from "@/components/blocks/story-cards";
 import { VideoEmbed } from "@/components/blocks/video-embed";
 import { ScreenshotShowcase } from "@/components/blocks/screenshot-showcase";
 import { site } from "@/content/site";
@@ -242,6 +244,29 @@ export default function BlocksPlayground() {
             event: "Sample Contest",
           }))}
         />
+
+        <BlockLabel>StatRow</BlockLabel>
+        <StatRow
+          items={["Entries", "Categories", "Judges", "Schools", "Hours"].map((label) => ({
+            value: "123",
+            label,
+          }))}
+        />
+
+        {[1, 3].map((count) => (
+          <div key={count}>
+            <BlockLabel>{`StoryCards (${count})`}</BlockLabel>
+            <StoryCards
+              items={Array.from({ length: count }, (_, i) => ({
+                href: `/customer-stories?sample=${i}`,
+                kicker: "Sample Contest",
+                title: "A sample story headline",
+                summary: "A sentence or two about how the contest ran and what came of it.",
+                linkLabel: "Read the story",
+              }))}
+            />
+          </div>
+        ))}
 
         <BlockLabel>CtaBanner</BlockLabel>
         <CtaBanner

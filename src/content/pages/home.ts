@@ -63,6 +63,7 @@ export const testimonials: TestimonialsProps = {
   kicker: "From the field",
   title: "What organizers say",
   items: testimonialsFor("home"),
+  cta: { label: "Read Customer Stories", href: "/customer-stories" },
 };
 
 export const processSteps: ProcessStepsProps = {
